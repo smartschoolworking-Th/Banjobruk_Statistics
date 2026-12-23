@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สถิติการมาเรียน | โรงเรียนบรรจบรักษ์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== สีจากตราโรงเรียน ===== */
+:root{
+  --navy:#1E1A5C; --navy2:#2E2A7D; --red:#D92D36; --blue:#3552C8; --sick:#C98500; --leave:#12A594;
+  --gold:#C9A227; --ink:#1D1C3B; --muted:#5B6080; --line:#DCE1F3; --bg:#EEF2FC; --card:#FFFFFF; --ok:#137A4B;
+  --head:'Mitr','Sarabun',sans-serif; --body:'Sarabun','Leelawadee UI',Tahoma,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);font-size:16px;line-height:1.55;min-height:100vh;
+  background:radial-gradient(circle at 1px 1px,#CBD4F1 1px,transparent 0) 0 0/22px 22px,var(--bg)}
+h1,h2,h3{font-family:var(--head);font-weight:500;line-height:1.35}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+body.ro .edit{display:none!important}
+
+/* ===== ส่วนหัวราชการ ===== */
+.banner{position:relative;overflow:hidden;background:linear-gradient(115deg,var(--navy) 55%,var(--navy2));color:#fff;border-bottom:4px solid var(--gold);box-shadow:0 6px 0 -3px #fff,0 8px 0 -3px var(--gold)}
+.banner .in{max-width:1180px;margin:0 auto;padding:16px 18px;display:flex;align-items:center;gap:16px;position:relative;z-index:1;flex-wrap:wrap}
+.banner img{width:74px;height:74px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 0 0 3px var(--gold)}
+.banner h1{font-size:1.5rem}
+.banner p{opacity:.85;font-size:.95rem}
+.banner .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:3px 12px;font-size:.85rem}
+.orb{position:absolute;border-radius:50%;opacity:.16;animation:float 11s ease-in-out infinite}
+.orb.a{width:130px;height:130px;background:var(--red);right:12%;top:-60px}
+.orb.b{width:70px;height:70px;background:var(--gold);right:34%;bottom:-24px;animation-delay:-4s}
+.orb.c{width:44px;height:44px;background:#7FB2FF;right:4%;bottom:8px;animation-delay:-7s}
+@keyframes float{50%{transform:translateY(14px) translateX(-10px)}}
+
+.btn{border:0;border-radius:12px;padding:9px 18px;font-weight:600;background:var(--navy);color:#fff;transition:transform .15s,box-shadow .15s;display:inline-flex;gap:6px;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(30,26,92,.22)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn.gold{background:linear-gradient(180deg,#F3D365,var(--gold));color:#2B2100}
+.btn.red{background:var(--red)}
+.btn.line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.5)}
+.btn.sm{padding:4px 11px;border-radius:9px;font-size:.88rem}
+
+/* ===== เมนู ===== */
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:8px}
+nav .in{max-width:1180px;margin:0 auto;display:flex;gap:4px;padding:6px 14px;overflow-x:auto}
+nav button{border:0;background:none;padding:8px 16px;border-radius:10px;font-family:var(--head);color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:7px}
+nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:var(--navy);color:#fff}
+
+main{max-width:1180px;margin:0 auto;padding:18px 14px 80px}
+.view{animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 3px 0 #D5DCF5}
+.card>h2{font-size:1.15rem;color:var(--navy);margin-bottom:10px}
+.bar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar-head h2{font-size:1.15rem;color:var(--navy)}
+label.f{display:block;font-size:.88rem;font-weight:600;color:var(--muted)}
+input[type=text],input[type=date],input[type=number],input[type=password],input[type=search],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px solid rgba(53,82,200,.18)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:5px 14px;border-radius:9px;font-size:.93rem;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--navy);font-weight:700;box-shadow:0 1px 4px rgba(30,26,92,.18)}
+
+/* ===== แดชบอร์ด ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+.headline{font-family:var(--head);font-size:clamp(1.45rem,3.6vw,2.15rem);color:var(--navy);line-height:1.3}
+.headline b{font-weight:600;color:var(--blue);font-size:1.3em}
+.pct{font-family:var(--head);font-size:1.05rem;color:var(--muted)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:99px;padding:3px 13px;font-size:.93rem;background:#fff}
+.chip b{font-family:var(--head);font-size:1.15rem}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--blue);display:inline-block;flex:none}
+.dot.s{background:var(--sick)} .dot.l{background:var(--leave)} .dot.a{background:var(--red)}
+.seatrow{display:grid;grid-template-columns:142px 1fr 62px;gap:10px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
+.seatrow .nm{font-size:.92rem;font-weight:600}
+.seatrow .ct{text-align:right;font-family:var(--head);font-size:.98rem}
+.seats{display:flex;flex-wrap:wrap;gap:4px}
+.seats i{width:15px;height:15px;border-radius:6px 6px 7px 7px;background:var(--blue);position:relative;animation:pop .35s both cubic-bezier(.3,1.7,.6,1);animation-delay:calc(var(--i)*5ms)}
+.seats i::after{content:'';position:absolute;left:4px;right:4px;bottom:3px;height:3px;border:solid rgba(255,255,255,.9);border-width:0 0 1.5px;border-radius:0 0 8px 8px}
+.seats i.s{background:var(--sick)} .seats i.l{background:var(--leave)} .seats i.a{background:var(--red)}
+.seats i.s::after,.seats i.l::after,.seats i.a::after{border-width:1.5px 0 0;border-radius:8px 8px 0 0;bottom:2px}
+@keyframes pop{from{transform:scale(0)}}
+
+.ring{display:block;margin:2px auto 8px;width:190px;height:190px}
+.ring circle{fill:none;stroke-width:16}
+.ring .fg{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset 1s ease-out}
+.ring text{font-family:var(--head);text-anchor:middle;fill:var(--navy)}
+.buddy{display:flex;gap:10px;align-items:flex-start;background:#F4F6FF;border-radius:14px;padding:12px}
+.buddy svg{width:54px;flex:none;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.buddy ul{list-style:none;font-size:.93rem}
+.buddy li{margin-bottom:5px}
+
+.chartbox{overflow-x:auto;width:100%}
+.chartbox svg{display:block;font-family:var(--body)}
+.chartbox .col{cursor:pointer}
+.chartbox .col:hover path{filter:brightness(1.18)}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .6s ease-out both}
+@keyframes grow{from{transform:scaleY(0)}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{background:#F4F6FF;border-radius:12px;padding:8px 12px}
+.stat span{font-size:.82rem;color:var(--muted);display:block}
+.stat b{font-family:var(--head);font-size:1.35rem;color:var(--navy);font-weight:500}
+.monthgrid{display:grid;grid-template-columns:220px 1fr 1.35fr;gap:18px;align-items:start}
+.stack{display:flex;gap:2px;height:16px;border-radius:8px;overflow:hidden;background:var(--line);margin:12px 0 8px}
+.hbar{display:grid;grid-template-columns:132px 1fr 58px;gap:8px;align-items:center;font-size:.86rem;margin-bottom:5px}
+.hbar .t{background:var(--bg);border-radius:6px;height:11px;overflow:hidden}
+.hbar .t i{display:block;height:100%;background:var(--blue);border-radius:0 6px 6px 0}
+.hbar b{text-align:right}
+
+/* ===== ฟอร์มบันทึก ===== */
+.crow{display:grid;grid-template-columns:170px repeat(5,minmax(58px,1fr)) 96px minmax(100px,1.6fr);gap:8px;align-items:center;padding:8px;border-radius:12px}
+.crow.h{font-weight:700;font-size:.85rem;color:var(--muted);text-align:center;padding-bottom:2px}
+.crow:not(.h):nth-child(odd){background:#F5F7FF}
+.crow.bad{background:#FFF0F0!important;box-shadow:inset 0 0 0 1.5px #F2B8BB}
+.crow .nm b{display:block;font-size:.95rem}
+.crow .nm small{color:var(--muted)}
+.crow input[type=number]{text-align:center;padding:7px 4px;font-weight:600}
+.crow .mini{display:none;font-size:.75rem;color:var(--muted);text-align:center}
+.state{font-size:.82rem;font-weight:700;text-align:center;border-radius:99px;padding:3px 4px}
+.state.ok{color:var(--ok);background:#E3F5EC} .state.warn{color:#8A4B00;background:#FFF0D6} .state.err{color:#A4141C;background:#FDE1E3}
+.totalbar{position:sticky;bottom:0;z-index:20;background:var(--navy);color:#fff;border-radius:16px;padding:12px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.totalbar b{font-family:var(--head);font-size:1.3rem}
+.totalbar .btn{margin-left:auto}
+.check{display:flex;gap:8px;align-items:center;font-size:.93rem}
+.check input{width:18px;height:18px;accent-color:var(--navy)}
+.warnbox{background:#FFF3D6;border:1px solid #EBCB7A;border-radius:10px;padding:8px 12px;font-size:.9rem;margin-top:10px}
+.sigpad{width:100%;max-width:500px;height:auto;border:2px dashed #AEB7DF;border-radius:14px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+
+/* ===== ตารางประวัติ ===== */
+.searchbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.searchbar input{flex:1 1 220px;width:auto} .searchbar select{width:auto}
+table.list{width:100%;border-collapse:collapse;font-size:.93rem}
+table.list th{background:var(--navy);color:#fff;padding:8px;font-weight:600}
+table.list th:first-child{border-radius:10px 0 0 10px} table.list th:last-child{border-radius:0 10px 10px 0}
+table.list td{padding:8px;border-bottom:1px solid var(--line);text-align:center}
+table.list tbody tr:hover{background:#F5F7FF}
+.acts{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+
+/* ===== กระดาษรายงานราชการ A4 ===== */
+.paperwrap{overflow:hidden}
+.paper{background:#fff;width:210mm;padding:10mm;margin:0 auto;box-shadow:0 8px 30px rgba(30,26,92,.18)}
+.sheet{width:190mm;font-family:'Sarabun',sans-serif;color:#000;font-size:13px;line-height:1.45;background:#fff}
+.sheet .s-head{text-align:center}
+.sheet .s-head img{width:21mm;height:21mm}
+.sheet h2{font-family:'Sarabun',sans-serif;font-weight:700;font-size:18px}
+.sheet h3{font-family:'Sarabun',sans-serif;font-weight:700;font-size:16px}
+.sheet .s-date{font-size:14px;margin-bottom:8px}
+.sheet table{width:calc(100% - 2px);margin:0 auto;border-collapse:collapse;font-size:12.5px}
+.sheet th,.sheet td{border:1px solid #222;padding:2.5px 3px;text-align:center;vertical-align:middle}
+.sheet th{background:#E9ECF8;font-weight:700}
+.sheet td.l{text-align:left;padding-left:6px;white-space:nowrap}
+.sheet td.n{text-align:left;font-size:11px;max-width:36mm;overflow-wrap:anywhere}
+.sheet tr.sub td{background:#F3F4F8;font-weight:700}
+.sheet tr.all td{background:#E4E8F6;font-weight:700}
+.sheet .s-foot{font-size:11px;text-align:left;margin-top:2px}
+.sheet .s-pct{display:flex;justify-content:center;gap:40px;font-size:14px;margin:7px 0}
+.sheet .s-graph{border:1px solid #999;border-radius:4px;padding:5px 8px 2px;margin-top:6px}
+.sheet .s-graph h4{font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
+.sheet .s-graph svg{width:100%;height:auto;display:block;font-family:'Sarabun',sans-serif}
+.sheet .s-sign{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;text-align:center;font-size:13.5px}
+.sheet .sigline{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:19mm}
+.sheet .sigslot{width:48mm;border-bottom:1.5px dotted #000;height:17mm;display:flex;align-items:flex-end;justify-content:center}
+.sheet .sigslot img{max-width:46mm;max-height:16mm}
+.sheet .s-credit{text-align:right;font-size:8px;color:#777;margin-top:2px}
+.sheet.one{font-size:14px}
+.sheet.one h2{font-size:19px}
+.sheet.one h3{font-size:17px}
+.sheet.one table{font-size:14px}
+.sheet.one th,.sheet.one td{padding:3px}
+.sheet.one .s-pct{font-size:15px}
+.sheet.one .s-sign{font-size:14.5px;margin-top:12px}
+
+/* ===== หน้าต่าง แจ้งเตือน ===== */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(22,19,66,.62);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.dialog{background:#fff;border-radius:22px;padding:24px;width:100%;max-width:390px;text-align:center;border-top:6px solid var(--gold);animation:pop .3s cubic-bezier(.3,1.5,.6,1)}
+.dialog.wide{max-width:840px;max-height:92vh;overflow:auto;text-align:left;padding:14px}
+.dialog img.crest{width:96px;height:96px;margin-bottom:8px}
+.dialog .row{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+#loading img{width:92px;height:92px;border-radius:50%;background:#fff;padding:4px;animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.1)}}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-160%);z-index:100;background:var(--navy);color:#fff;border-radius:99px;padding:10px 22px;transition:transform .3s;max-width:92vw;text-align:center;visibility:hidden}
+#toast.show{transform:translate(-50%,0);visibility:visible} #toast.bad{background:var(--red)}
+#tip{position:fixed;z-index:90;pointer-events:none;background:#15133F;color:#fff;border-radius:9px;padding:6px 11px;font-size:.85rem;white-space:pre-line;display:none}
+.credit{position:fixed;right:8px;bottom:4px;font-size:10px;color:var(--muted);z-index:40;background:rgba(255,255,255,.85);border-radius:6px;padding:0 6px}
+.empty{text-align:center;padding:36px 10px;color:var(--muted)}
+#printRoot{position:absolute;left:-10000px;top:0}
+
+/* ===== มือถือ ===== */
+@media (max-width:860px){
+  .hero,.monthgrid{grid-template-columns:1fr}
+  .crow{grid-template-columns:repeat(5,1fr)}
+  .crow .nm{grid-column:1/4} .crow .state{grid-column:4/6} .crow .note{grid-column:1/-1}
+  .crow .mini{display:block}
+  .crow.h{display:none}
+}
+@media (max-width:640px){
+  nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);margin:0}
+  nav .in{justify-content:space-around;padding:4px}
+  nav button{flex-direction:column;gap:2px;font-size:.72rem;padding:6px 8px}
+  main{padding-bottom:110px}
+  .credit{bottom:66px}
+  .totalbar{bottom:82px;gap:10px;padding:10px 14px}
+  .banner img{width:56px;height:56px} .banner h1{font-size:1.15rem}
+  body:not(.ro) .badge{display:none}
+  .banner .right{width:100%;margin:0;justify-content:flex-end}
+  .seatrow{grid-template-columns:1fr auto;row-gap:4px}
+  .seatrow .seats{grid-column:1/-1;grid-row:2}
+  table.list thead{display:none}
+  table.list,table.list tbody,table.list tr,table.list td{display:block;width:100%}
+  table.list tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 10px}
+  table.list td{display:flex;justify-content:space-between;border:0;padding:2px 0;text-align:right;gap:10px}
+  table.list td::before{content:attr(data-th);color:var(--muted);font-weight:600}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== พิมพ์ A4 หน้าเดียว ===== */
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  html,body{background:#fff!important;min-height:0;margin:0;padding:0}
+  body>*:not(#printRoot){display:none!important}
+  #printRoot{position:static;left:auto}
+  #printRoot .sheet{margin:0 auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
+  <div class="in">
+    <img id="crest" alt="ตราโรงเรียนบรรจบรักษ์" src="data:image/png;base64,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">
+    <div>
+      <h1>สถิติการมาโรงเรียนของนักเรียน</h1>
+      <p id="hdrSchool">โรงเรียนบรรจบรักษ์</p>
+    </div>
+    <div class="right">
+      <span class="badge" id="roleBadge"></span>
+      <button class="btn gold edit" data-act="new">＋ เพิ่มครั้งรายงาน</button>
+      <button class="btn ghost sm edit" data-act="logout">ออกจากระบบ</button>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="เมนูหลัก"><div class="in">
+  <button data-view="dash" class="on"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ภาพรวม</button>
+  <button data-view="form" class="edit"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>บันทึก</button>
+  <button data-view="history"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>ประวัติ</button>
+  <button data-view="dates" class="edit"><svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg>วันที่</button>
+  <button data-view="print"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v7H6z"/></svg>รายงาน</button>
+  <button data-view="settings" class="edit"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>ตั้งค่า</button>
+</div></nav>
+
+<main>
+  <section class="view" id="v-dash"></section>
+  <section class="view hidden" id="v-form"></section>
+  <section class="view hidden" id="v-history"></section>
+  <section class="view hidden" id="v-dates"></section>
+  <section class="view hidden" id="v-print"></section>
+  <section class="view hidden" id="v-settings"></section>
+</main>
+
+<div class="credit">by kruCom</div>
+<div id="printRoot"></div>
+
+<div class="overlay" id="loading"><img alt="กำลังโหลด"></div>
+
+<div class="overlay hidden" id="login">
+  <form class="dialog" id="loginForm">
+    <img class="crest" alt="">
+    <h2>เข้าสู่ระบบสำหรับครู</h2>
+    <p style="color:var(--muted);margin-bottom:12px">ใส่รหัสครูเพื่อบันทึกและแก้ไขรายงาน</p>
+    <input type="password" id="pin" autocomplete="current-password" placeholder="รหัสครู" aria-label="รหัสครู">
+    <p id="loginMsg" style="color:var(--red);font-size:.9rem;margin-top:8px"></p>
+    <div class="row"><button class="btn" id="loginBtn" type="submit">เข้าสู่ระบบ</button></div>
+  </form>
+</div>
+
+<div class="overlay hidden" id="modal"></div>
+<div id="toast" role="status"></div>
+<div id="tip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+'use strict';
+/* ================= สถานะและเครื่องมือ ================= */
+const MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const MSHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const WDAYS = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const PREK = 'เตรียมอนุบาล';
+const LINE_SHARE = 'https://social-plugins.line.me/lineit/share?url=';
+const C = { blue:'#3552C8', red:'#D92D36', sick:'#C98500', leave:'#12A594' };
+
+const S = {
+  auth:null, role:'teacher', settings:{}, classes:[], reports:[], shareUrl:'', view:'dash',
+  cur:'', period:'day', metric:'pct', month:'', form:null, sig:{}, q:'', qMonth:'',
+  print:{ type:'one', key:'', thai:false }
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(){ try { return sessionStorage.getItem('bjr_token'); } catch(e){ return null; } },
+  set(v){ try { v ? sessionStorage.setItem('bjr_token', v) : sessionStorage.removeItem('bjr_token'); } catch(e){} }
+};
+
+function parseD(iso){ const p = String(iso).split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); }
+function isoD(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function thLong(iso){ const d = parseD(iso); return `วัน${WDAYS[d.getDay()]}ที่ ${d.getDate()} ${MONTHS[d.getMonth()]} พ.ศ. ${d.getFullYear()+543}`; }
+function thShort(iso){ const d = parseD(iso); return `${d.getDate()} ${MSHORT[d.getMonth()]} ${d.getFullYear()+543}`; }
+function thMonth(ym){ const p = ym.split('-').map(Number); return `${MONTHS[p[1]-1]} ${p[0]+543}`; }
+function weekKey(iso){ const d = parseD(iso); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return isoD(d); }
+function weekParts(k){
+  const a = parseD(k), b = parseD(k); b.setDate(b.getDate()+6);
+  const same = a.getMonth() === b.getMonth();
+  return {
+    label: same ? `${a.getDate()}–${b.getDate()}` : `${a.getDate()} ${MSHORT[a.getMonth()]}`,
+    sub: same ? MSHORT[a.getMonth()] : `–${b.getDate()} ${MSHORT[b.getMonth()]}`,
+    full: `สัปดาห์ ${a.getDate()} ${MSHORT[a.getMonth()]} – ${b.getDate()} ${MSHORT[b.getMonth()]} ${b.getFullYear()+543}`
+  };
+}
+const f2 = n => (Math.round(n*100)/100).toFixed(2);
+const f1 = n => String(Math.round(n*10)/10);
+
+/* ================= การคำนวณ ================= */
+function sumRows(rows){
+  const t = { fm:0, ff:0, pm:0, pf:0, sick:0, leave:0, absent:0 };
+  rows.forEach(r => Object.keys(t).forEach(k => t[k] += Number(r[k]) || 0));
+  t.full = t.fm + t.ff; t.present = t.pm + t.pf; t.away = t.full - t.present;
+  t.pct = t.full ? t.present*100/t.full : 0;
+  return t;
+}
+const counted = (r, rows) => (rows || r.rows).filter(x => r.countPreK || x.level !== PREK);
+const totals = r => sumRows(counted(r));
+const sorted = () => S.reports.slice().sort((a,b) => a.date.localeCompare(b.date) || a.no - b.no);
+const byId = id => S.reports.find(r => r.id === id);
+
+/* หนึ่งวันมีหลายครั้งได้ ใช้ค่าเฉลี่ยของวันนั้น */
+function dayStats(list){
+  const m = new Map();
+  (list || sorted()).forEach(r => { if (!m.has(r.date)) m.set(r.date, []); m.get(r.date).push(totals(r)); });
+  return Array.from(m, ([date, arr]) => {
+    const o = { key:date, times:arr.length };
+    ['full','present','away','sick','leave','absent'].forEach(k => o[k] = arr.reduce((s,t) => s+t[k], 0) / arr.length);
+    o.pct = o.full ? o.present*100/o.full : 0;
+    return o;
+  });
+}
+function combine(key, days){
+  const o = { key, days:days.length, times:days.reduce((s,d) => s+d.times, 0) };
+  ['full','present','away','sick','leave','absent'].forEach(k => o[k] = days.reduce((s,d) => s+d[k], 0));
+  o.pct = o.full ? o.present*100/o.full : 0;
+  return o;
+}
+function groupDays(days, keyFn){
+  const m = new Map();
+  days.forEach(d => { const k = keyFn(d.key); if (!m.has(k)) m.set(k, []); m.get(k).push(d); });
+  return Array.from(m, ([k, arr]) => combine(k, arr));
+}
+function classAverages(list){
+  const m = new Map();
+  list.forEach(r => r.rows.forEach(x => {
+    const c = m.get(x.name) || { name:x.name, full:0, present:0 };
+    c.full += x.fm + x.ff; c.present += x.pm + x.pf; m.set(x.name, c);
+  }));
+  return Array.from(m.values()).map(c => Object.assign(c, { pct: c.full ? c.present*100/c.full : 0 }));
+}
+const shortName = n => n.replace('ประถมศึกษาปีที่ ', 'ป.').replace('เตรียมอนุบาล', 'เตรียมฯ').replace('อนุบาล ', 'อ.');
+
+/* ================= กราฟแท่ง (SVG) ================= */
+function barSVG(items, o){
+  const series = items[0].values.length;
+  const W = o.W, H = o.H, L = 36, R = 8, T = 20, B = o.sub ? 34 : 20;
+  const step = Math.min((W-L-R)/items.length, o.maxStep || 120);
+  const off = L + (W-L-R - step*items.length)/2;
+  const bw = Math.min(36, (step*0.72 - (series-1)*2)/series);
+  const top4 = Math.max(1, ...items.flatMap(i => i.values.map(v => v.v))) / 4;
+  const max = o.max || 4 * [1,2,5,10,20,25,50,100,200,250,500,1000,2500].find(n => n >= top4);
+  const y = v => T + (H-T-B) * (1 - v/max);
+  const fs = o.fs || 12;
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.title || 'กราฟแท่ง')}">`;
+  for (let i = 0; i <= 4; i++){
+    const v = max*i/4;
+    s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${i ? '#E4E7F3' : '#8D93B5'}"/>`;
+    s += `<text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="${fs-2}" fill="#6A6F8E">${f1(v)}</text>`;
+  }
+  items.forEach((it, i) => {
+    const x0 = off + i*step + (step - (bw*series + 2*(series-1)))/2;
+    s += `<g class="col" data-tip="${esc(it.tip || '')}"><rect x="${off+i*step}" y="${T}" width="${step}" height="${H-T-B}" fill="transparent"/>`;
+    it.values.forEach((v, j) => {
+      const x = x0 + j*(bw+2), top = y(v.v), base = y(0), h = base - top, r = Math.min(4, h, bw/2);
+      if (h > 0) s += `<path class="${o.anim ? 'grow' : ''}" d="M${x} ${base}V${top+r}Q${x} ${top} ${x+r} ${top}H${x+bw-r}Q${x+bw} ${top} ${x+bw} ${top+r}V${base}Z" fill="${v.color}"/>`;
+      if (bw >= 11) s += `<text x="${x+bw/2}" y="${top-4}" text-anchor="middle" font-size="${bw < 22 ? fs-3 : fs}" font-weight="700" fill="#1D1C3B">${esc(v.text)}</text>`;
+    });
+    s += `<text x="${off+i*step+step/2}" y="${H-B+14}" text-anchor="middle" font-size="${fs-1}" fill="#1D1C3B">${esc(it.label)}</text>`;
+    if (o.sub) s += `<text x="${off+i*step+step/2}" y="${H-B+28}" text-anchor="middle" font-size="${fs-2}" fill="#6A6F8E">${esc(it.sub)}</text>`;
+    s += '</g>';
+  });
+  return s + '</svg>';
+}
+
+/* ================= เชื่อมต่อ Google Apps Script ================= */
+function gas(action, data){
+  return new Promise((resolve, reject) => {
+    google.script.run
+      .withSuccessHandler(res => {
+        if (res && res.ok) return resolve(res.data);
+        const e = new Error((res && res.message) || 'เกิดข้อผิดพลาด'); e.code = res && res.code; reject(e);
+      })
+      .withFailureHandler(err => reject(new Error('เชื่อมต่อไม่สำเร็จ: ' + (err && err.message || err))))
+      .api({ action: action, auth: S.auth || {}, data: data || {} });
+  });
+}
+function handleError(e){
+  if (e.code === 'AUTH'){
+    if (S.role === 'director') return blocked(e.message);
+    store.set(null); S.auth = null; showLogin(e.message);
+  } else toast(e.message, true);
+}
+function blocked(msg){
+  $('#loading').classList.add('hidden');
+  openModal(`<div class="dialog"><h2>เปิดรายงานไม่ได้</h2><p style="margin-top:8px">${esc(msg)}</p><p>กรุณาขอลิงก์ล่าสุดจากครูผู้บันทึก</p></div>`, true);
+}
+
+async function load(){
+  $('#loading').classList.remove('hidden');
+  try {
+    const d = await gas('load');
+    Object.assign(S, { role:d.role, settings:d.settings, classes:d.classes, reports:d.reports, shareUrl:d.shareUrl || '' });
+    document.body.classList.toggle('ro', S.role !== 'teacher');
+    $('#roleBadge').textContent = S.role === 'teacher' ? 'โหมดครู (แก้ไขได้)' : 'โหมดผู้อำนวยการ (ดูอย่างเดียว)';
+    $('#hdrSchool').textContent = S.settings.schoolName;
+    const last = sorted().pop();
+    S.cur = last ? last.id : ''; S.month = last ? last.date.slice(0,7) : '';
+    $('#login').classList.add('hidden');
+    $('#loading').classList.add('hidden');
+    go('dash');
+  } catch(e){ $('#loading').classList.add('hidden'); handleError(e); }
+}
+function showLogin(msg){
+  $('#loading').classList.add('hidden');
+  $('#loginMsg').textContent = msg || '';
+  $('#login').classList.remove('hidden');
+  $('#pin').value = ''; $('#pin').focus();
+}
+$('#loginForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const btn = $('#loginBtn'); btn.disabled = true; $('#loginMsg').textContent = 'กำลังตรวจสอบ...';
+  try {
+    S.auth = null;
+    const d = await gas('login', { pin: $('#pin').value });
+    S.auth = { token:d.token }; store.set(d.token);
+    $('#login').classList.add('hidden');
+    if (S.form && S.form.dirty) toast('เข้าสู่ระบบแล้ว กดบันทึกอีกครั้งได้เลย'); else await load();
+  } catch(e){ $('#loginMsg').textContent = e.message; }
+  btn.disabled = false;
+});
+
+/* ================= หน้าต่างและการแจ้งเตือน ================= */
+let toastTimer;
+function toast(msg, bad){
+  const t = $('#toast'); t.textContent = msg; t.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', bad ? 4500 : 2600);
+}
+function openModal(html, sticky){ const m = $('#modal'); m.innerHTML = html; m.dataset.sticky = sticky ? '1' : ''; m.classList.remove('hidden'); }
+function closeModal(){ $('#modal').classList.add('hidden'); $('#modal').innerHTML = ''; }
+function ask(title, text, okLabel){
+  return new Promise(done => {
+    openModal(`<div class="dialog"><h2>${esc(title)}</h2><p style="margin-top:8px">${esc(text)}</p>
+      <div class="row"><button class="btn line" id="no">ยกเลิก</button><button class="btn red" id="yes">${esc(okLabel)}</button></div></div>`, true);
+    $('#no').onclick = () => { closeModal(); done(false); };
+    $('#yes').onclick = () => { closeModal(); done(true); };
+  });
+}
+function celebrate(){
+  if (window.confetti && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    window.confetti({ particleCount:130, spread:80, origin:{ y:.7 }, colors:[C.red, '#1E1A5C', '#C9A227', '#7FB2FF'] });
+}
+
+/* ================= เปลี่ยนหน้า ================= */
+async function go(view){
+  if (S.role !== 'teacher' && (view === 'form' || view === 'settings' || view === 'dates')) view = 'dash';
+  if (S.view === 'form' && view !== 'form' && S.form){
+    if (S.form.dirty && !await ask('ยังไม่ได้บันทึก', 'ออกจากหน้านี้แล้วข้อมูลที่กรอกจะหายไป', 'ออกโดยไม่บันทึก')) return;
+    S.form = null;
+  }
+  S.view = view;
+  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  $$('.view').forEach(v => v.classList.toggle('hidden', v.id !== 'v-' + view));
+  ({ dash:renderDash, form:renderForm, history:renderHistory, dates:renderDates, print:renderPrint, settings:renderSettings })[view]();
+  window.scrollTo(0, 0);
+}
+
+/* ================= แดชบอร์ด ================= */
+function emptyHTML(){
+  return `<div class="card empty"><h2>ยังไม่มีรายงาน</h2><p>เมื่อบันทึกครั้งแรกแล้ว กราฟและสรุปจะแสดงที่หน้านี้</p><br><button class="btn gold edit" data-act="new">＋ เพิ่มครั้งรายงาน</button></div>`;
+}
+const BUDDY = '<svg viewBox="0 0 64 70" aria-hidden="true"><path d="M32 4v9" stroke="#1E1A5C" stroke-width="3"/><circle cx="32" cy="5" r="4" fill="#D92D36"/><rect x="7" y="13" width="50" height="40" rx="17" fill="#1E1A5C"/><rect x="13" y="20" width="38" height="25" rx="11" fill="#fff"/><circle cx="24" cy="31" r="4" fill="#3552C8"/><circle cx="40" cy="31" r="4" fill="#3552C8"/><path d="M26 38q6 5 12 0" stroke="#D92D36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M18 55h28l-4 12H22z" fill="#C9A227"/></svg>';
+
+function insights(r){
+  const t = totals(r), list = sorted(), i = list.findIndex(x => x.id === r.id), prev = list[i-1];
+  const out = [];
+  if (prev){
+    const diff = t.pct - totals(prev).pct;
+    out.push(Math.abs(diff) < .005 ? `อัตรามาเรียนเท่ากับครั้งที่ ${prev.no}` :
+      `อัตรามาเรียน${diff > 0 ? 'สูงขึ้น' : 'ลดลง'} ${f2(Math.abs(diff))} จุด เทียบกับครั้งที่ ${prev.no}`);
+  }
+  const full = r.rows.filter(x => x.pm + x.pf === x.fm + x.ff);
+  out.push(full.length ? `ชั้นที่มาครบ: ${full.map(x => shortName(x.name)).join(', ')}` : 'ครั้งนี้ยังไม่มีชั้นที่มาครบทุกคน');
+  const low = r.rows.filter(x => x.fm + x.ff > 0).map(x => ({ x, p:(x.pm+x.pf)/(x.fm+x.ff) })).sort((a,b) => a.p - b.p)[0];
+  if (low && low.p < 1) out.push(`ควรติดตาม: ${low.x.name} มาเรียนร้อยละ ${f2(low.p*100)}`);
+  const ab = r.rows.filter(x => x.absent > 0);
+  if (ab.length) out.push(`ขาดเรียน ${t.absent} คน (${ab.map(x => shortName(x.name) + ': ' + x.absent).join(', ')}) ควรติดต่อผู้ปกครอง`);
+  return out;
+}
+
+function renderDash(){
+  const box = $('#v-dash');
+  if (!S.reports.length){ box.innerHTML = emptyHTML(); return; }
+  const list = sorted();
+  if (!byId(S.cur)) S.cur = list[list.length-1].id;
+  const r = byId(S.cur), t = totals(r);
+  let n = 0;
+  const seats = r.rows.map(x => {
+    const full = x.fm + x.ff, pres = x.pm + x.pf;
+    const kinds = [].concat(Array(pres).fill(''), Array(x.sick).fill('s'), Array(x.leave).fill('l'), Array(x.absent).fill('a'));
+    const tip = `${x.name}\nมาเรียน ${pres} จาก ${full} คน\nป่วย ${x.sick}  ลา ${x.leave}  ขาด ${x.absent}${x.note ? '\n' + x.note : ''}`;
+    const skip = !r.countPreK && x.level === PREK;
+    return `<div class="seatrow" data-tip="${esc(tip)}"><span class="nm">${esc(x.name)}${skip ? ' *' : ''}</span>
+      <span class="seats">${kinds.map(k => `<i class="${k}" style="--i:${n++}"></i>`).join('')}</span>
+      <span class="ct">${pres}/${full}</span></div>`;
+  }).join('');
+  const R = 78, len = 2*Math.PI*R;
+  const months = Array.from(new Set(list.map(x => x.date.slice(0,7))));
+  if (!months.includes(S.month)) S.month = months[months.length-1];
+
+  box.innerHTML = `
+  <div class="bar-head">
+    <h2>${esc(thLong(r.date))}</h2>
+    <select id="pick" style="width:auto" aria-label="เลือกครั้งรายงาน">
+      ${list.slice().reverse().map(x => `<option value="${x.id}" ${x.id === r.id ? 'selected' : ''}>ครั้งที่ ${x.no} : ${thShort(x.date)}</option>`).join('')}
+    </select>
+  </div>
+  <div class="hero">
+    <div class="card">
+      <div class="headline">มาเรียน <b data-count="${t.present}">${t.present}</b> จาก ${t.full} คน</div>
+      <div class="legend">
+        <span class="chip"><i class="dot"></i>มาเรียน <b>${t.present}</b></span>
+        <span class="chip"><i class="dot s"></i>ป่วย <b>${t.sick}</b></span>
+        <span class="chip"><i class="dot l"></i>ลา <b>${t.leave}</b></span>
+        <span class="chip"><i class="dot a"></i>ขาด <b>${t.absent}</b></span>
+      </div>
+      ${seats}
+      <p class="pct" style="font-size:.82rem;margin-top:8px">1 รูป = นักเรียน 1 คน (เป็นจำนวน ไม่ระบุตัวบุคคล)${r.countPreK ? '' : '  * ไม่นับรวมในยอดรวม'}</p>
+    </div>
+    <div class="card">
+      <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="ร้อยละการมาเรียน ${f2(t.pct)}">
+        <circle cx="100" cy="100" r="${R}" stroke="#E6EAF8"/>
+        <circle class="fg" id="arc" cx="100" cy="100" r="${R}" transform="rotate(-90 100 100)" stroke-dasharray="${len}" stroke-dashoffset="${len}"/>
+        <text x="100" y="106" font-size="34">${f2(t.pct)}</text>
+        <text x="100" y="132" font-size="15">ร้อยละมาเรียน</text>
+      </svg>
+      <div class="buddy">${BUDDY}<div><b>สรุปอัตโนมัติ</b><ul>${insights(r).map(s => `<li>${esc(s)}</li>`).join('')}</ul></div></div>
+      ${r.note ? `<p style="margin-top:10px"><b>หมายเหตุ:</b> ${esc(r.note)}</p>` : ''}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="bar-head">
+      <h2>สรุปการมาเรียนตามช่วงเวลา</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="seg" id="segPeriod">${[['day','รายวัน'],['week','รายสัปดาห์'],['month','รายเดือน']].map(a => `<button data-v="${a[0]}" class="${S.period === a[0] ? 'on' : ''}">${a[1]}</button>`).join('')}</div>
+        <div class="seg" id="segMetric">${[['pct','ร้อยละ'],['count','จำนวนคน']].map(a => `<button data-v="${a[0]}" class="${S.metric === a[0] ? 'on' : ''}">${a[1]}</button>`).join('')}</div>
+      </div>
+    </div>
+    <div class="legend" id="trendLegend"></div>
+    <div class="chartbox" id="trend"></div>
+  </div>
+
+  <div class="card">
+    <div class="bar-head">
+      <h2>ค่าเฉลี่ยสะสมในรอบเดือน</h2>
+      <select id="monthPick" style="width:auto" aria-label="เลือกเดือน">${months.slice().reverse().map(m => `<option value="${m}" ${m === S.month ? 'selected' : ''}>${thMonth(m)}</option>`).join('')}</select>
+    </div>
+    <div id="monthBox"></div>
+  </div>`;
+
+  requestAnimationFrame(() => requestAnimationFrame(() => { const a = $('#arc'); if (a) a.style.strokeDashoffset = len*(1 - t.pct/100); }));
+  countUp(box);
+  drawTrend(); drawMonth();
+  $('#pick').onchange = e => { S.cur = e.target.value; renderDash(); };
+  $('#monthPick').onchange = e => { S.month = e.target.value; drawMonth(); };
+  $('#segPeriod').onclick = e => seg(e, 'period', '#segPeriod');
+  $('#segMetric').onclick = e => seg(e, 'metric', '#segMetric');
+}
+function seg(e, key, id){
+  const b = e.target.closest('button'); if (!b) return;
+  S[key] = b.dataset.v;
+  $$(id + ' button').forEach(x => x.classList.toggle('on', x === b));
+  drawTrend();
+}
+function countUp(root){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const to = Number(el.dataset.count), t0 = performance.now();
+    const tick = now => { const k = Math.min(1, (now-t0)/700); el.textContent = Math.round(to*(1 - Math.pow(1-k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+}
+function drawTrend(){
+  const box = $('#trend'); if (!box) return;
+  const days = dayStats();
+  let data = S.period === 'day' ? days : groupDays(days, S.period === 'week' ? weekKey : k => k.slice(0,7));
+  data = data.slice(S.period === 'day' ? -31 : -12);
+  const pct = S.metric === 'pct';
+  const items = data.map(d => {
+    let label, sub, title;
+    if (S.period === 'day'){ const x = parseD(d.key); label = String(x.getDate()); sub = MSHORT[x.getMonth()]; title = thShort(d.key); }
+    else if (S.period === 'week'){ const w = weekParts(d.key); label = w.label; sub = w.sub; title = w.full; }
+    else { const p = d.key.split('-').map(Number); label = MSHORT[p[1]-1]; sub = String(p[0]+543); title = thMonth(d.key); }
+    const nDays = S.period === 'day' ? 1 : d.days;
+    const pres = d.present/nDays, away = d.away/nDays;
+    const tip = `${title}\nร้อยละมาเรียน ${f2(d.pct)}\n${nDays > 1 ? 'เฉลี่ยต่อวัน ' : ''}มา ${f1(pres)} คน  ไม่มา ${f1(away)} คน`;
+    return { label, sub, tip, values: pct ? [{ v:d.pct, text:f1(d.pct), color:C.blue }]
+      : [{ v:pres, text:f1(pres), color:C.blue }, { v:away, text:f1(away), color:C.red }] };
+  });
+  $('#trendLegend').innerHTML = pct ? '<span class="pct">ร้อยละการมาเรียน</span>' :
+    `<span class="chip"><i class="dot"></i>มาเรียน</span><span class="chip"><i class="dot a"></i>ไม่มาเรียน</span>${S.period === 'day' ? '' : '<span class="pct">ค่าเฉลี่ยต่อวัน</span>'}`;
+  const W = Math.max(box.clientWidth || 600, 44 + items.length*(pct ? 34 : 58));
+  box.innerHTML = barSVG(items, { W, H:270, max: pct ? 100 : 0, sub:true, anim:true, fs:13 });
+  box.scrollLeft = box.scrollWidth;
+}
+function drawMonth(){
+  const list = sorted().filter(r => r.date.startsWith(S.month));
+  const m = combine(S.month, dayStats(list));
+  const R = 78, len = 2*Math.PI*R;
+  const away = m.sick + m.leave + m.absent;
+  $('#monthBox').innerHTML = `<div class="monthgrid">
+    <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="ร้อยละสะสม ${f2(m.pct)}">
+      <circle cx="100" cy="100" r="${R}" stroke="#E6EAF8"/>
+      <circle class="fg" cx="100" cy="100" r="${R}" transform="rotate(-90 100 100)" stroke-dasharray="${len}" stroke-dashoffset="${len*(1-m.pct/100)}"/>
+      <text x="100" y="106" font-size="34">${f2(m.pct)}</text><text x="100" y="132" font-size="15">ร้อยละสะสม</text>
+    </svg>
+    <div>
+      <div class="stats">
+        <div class="stat"><span>รายงานแล้ว</span><b>${list.length}</b> ครั้ง</div>
+        <div class="stat"><span>จำนวนวัน</span><b>${m.days}</b> วัน</div>
+        <div class="stat"><span>มาเรียนเฉลี่ย/วัน</span><b>${f1(m.present/m.days)}</b> คน</div>
+        <div class="stat"><span>ไม่มาเฉลี่ย/วัน</span><b>${f1(m.away/m.days)}</b> คน</div>
+      </div>
+      <div class="stack" aria-hidden="true">${away ? [['sick',m.sick],['leave',m.leave],['red',m.absent]].filter(a => a[1]).map(a => `<i style="flex:${a[1]};background:${C[a[0]]}"></i>`).join('') : ''}</div>
+      <div class="legend" style="margin:0">
+        <span class="chip"><i class="dot s"></i>ป่วย <b>${f1(m.sick)}</b></span>
+        <span class="chip"><i class="dot l"></i>ลา <b>${f1(m.leave)}</b></span>
+        <span class="chip"><i class="dot a"></i>ขาด <b>${f1(m.absent)}</b></span>
+      </div>
+      <p class="pct" style="font-size:.8rem;margin-top:4px">จำนวนสะสมเป็นคน-วัน วันที่รายงานหลายครั้งใช้ค่าเฉลี่ย</p>
+    </div>
+    <div><b>ร้อยละสะสมรายชั้น</b>${classAverages(list).map(c => `<div class="hbar"><span>${esc(c.name)}</span><span class="t"><i style="width:${c.pct}%"></i></span><b>${f1(c.pct)}</b></div>`).join('')}</div>
+  </div>`;
+}
+
+/* ================= ฟอร์มบันทึก ================= */
+function newId(){ return 'R' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function startNew(){
+  const s = S.settings;
+  S.form = {
+    id:newId(), isNew:true, no: S.reports.reduce((m,r) => Math.max(m, r.no), 0) + 1,
+    date: isoD(new Date()), school:s.schoolName, recorder:s.teacherName, director:s.directorName, note:'',
+    countPreK: s.countPreK !== 'no',
+    rows: S.classes.map(c => ({ name:c.name, level:c.level, fm:c.m, ff:c.f, pm:c.m, pf:c.f, sick:0, leave:0, absent:0, note:'' })),
+    signature:undefined, hadSig:false, dirty:false
+  };
+}
+function startEdit(id){
+  const r = byId(id); if (!r) return;
+  S.form = Object.assign(JSON.parse(JSON.stringify(r)), { isNew:false, signature:undefined, hadSig:r.signed, dirty:false });
+  S.view = 'dash';
+  go('form');
+}
+function rowState(x){
+  if (x.pm > x.fm || x.pf > x.ff) return ['err', 'เกินจำนวนเต็ม'];
+  const left = (x.fm + x.ff - x.pm - x.pf) - (x.sick + x.leave + x.absent);
+  if (left > 0) return ['warn', `ระบุอีก ${left}`];
+  if (left < 0) return ['err', `เกิน ${-left}`];
+  return ['ok', 'ครบถ้วน'];
+}
+function renderForm(){
+  if (!S.form) startNew();
+  const f = S.form;
+  const num = (i, k, label, max) => `<label><span class="mini">${label}</span><input type="number" inputmode="numeric" min="0" ${max != null ? `max="${max}"` : ''} value="${f.rows[i][k]}" data-i="${i}" data-k="${k}" aria-label="${esc(f.rows[i].name)} ${label}"></label>`;
+  $('#v-form').innerHTML = `
+  <div class="card">
+    <div class="bar-head"><h2>${f.isNew ? 'เพิ่มครั้งรายงาน' : 'แก้ไขรายงาน'} ครั้งที่ ${f.no}</h2>${f.isNew && !f.back ? '' : `<button class="btn line sm" data-act="cancel">${f.isNew ? 'ยกเลิก' : 'ยกเลิกการแก้ไข'}</button>`}</div>
+    <div class="grid">
+      <label class="f">วันที่ <span id="dateTh"></span><input type="date" data-h="date" value="${f.date}" required></label>
+      <label class="f">ชื่อโรงเรียน<input type="text" data-h="school" value="${esc(f.school)}"></label>
+      <label class="f">ชื่อครูผู้บันทึก<input type="text" data-h="recorder" value="${esc(f.recorder)}"></label>
+      <label class="f">ชื่อผู้อำนวยการ<input type="text" data-h="director" value="${esc(f.director)}"></label>
+    </div>
+    <div class="warnbox hidden" id="dupWarn"></div>
+  </div>
+  <div class="card">
+    <div class="bar-head">
+      <h2>จำนวนนักเรียนรายชั้น</h2>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <label class="check"><input type="checkbox" data-h="countPreK" ${f.countPreK ? 'checked' : ''}>นับเตรียมอนุบาลในยอดรวม</label>
+        <button class="btn line sm" data-act="allCame">ตั้งให้มาครบทุกคน</button>
+      </div>
+    </div>
+    <p class="pct" style="font-size:.9rem;margin-bottom:8px">ระบบตั้งต้นว่ามาครบ ให้ลดจำนวนมาเรียน แล้วระบุ ป่วย ลา ขาด ให้ครบ</p>
+    <div class="crow h"><span>ชั้น (เต็ม)</span><span>มา : ชาย</span><span>มา : หญิง</span><span>ป่วย</span><span>ลา</span><span>ขาด</span><span>ตรวจสอบ</span><span>หมายเหตุ</span></div>
+    <div id="crows">${f.rows.map((x,i) => `<div class="crow" id="cr${i}">
+      <div class="nm"><b>${esc(x.name)}</b><small>ชาย ${x.fm} หญิง ${x.ff} รวม ${x.fm + x.ff}</small></div>
+      ${num(i,'pm','มา ชาย', x.fm)}${num(i,'pf','มา หญิง', x.ff)}${num(i,'sick','ป่วย')}${num(i,'leave','ลา')}${num(i,'absent','ขาด')}
+      <span class="state"></span>
+      <input type="text" class="note" data-i="${i}" data-k="note" value="${esc(x.note)}" placeholder="หมายเหตุ" aria-label="${esc(x.name)} หมายเหตุ">
+    </div>`).join('')}</div>
+    <label class="f" style="margin-top:12px">หมายเหตุรวม<textarea data-h="note" rows="2">${esc(f.note)}</textarea></label>
+  </div>
+  <div class="card">
+    <h2>ลายเซ็นผู้บันทึก</h2>
+    <canvas class="sigpad" id="sig" width="500" height="170" aria-label="ช่องเซ็นชื่อ"></canvas>
+    <p class="pct" style="font-size:.88rem;margin:6px 0">ใช้นิ้วหรือเมาส์เซ็นในกรอบ หรือเลือกรูปลายเซ็นบนกระดาษขาว ถ้าเว้นว่างจะพิมพ์เป็นเส้นให้เซ็นด้วยปากกา</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn line sm" data-act="sigClear">ล้างลายเซ็น</button>
+      <label class="btn line sm">เลือกรูปลายเซ็น<input type="file" id="sigFile" accept="image/png,image/jpeg" class="hidden"></label>
+    </div>
+  </div>
+  <div class="totalbar">
+    <span>มาเรียน <b id="tPres"></b> / <span id="tFull"></span></span>
+    <span>ร้อยละ <b id="tPct"></b></span>
+    <span id="tBad"></span>
+    <button class="btn gold" data-act="save" id="saveBtn">บันทึกรายงาน</button>
+  </div>`;
+  initSig();
+  refreshForm();
+}
+function refreshForm(){
+  const f = S.form; if (!f) return;
+  let bad = 0;
+  f.rows.forEach((x,i) => {
+    const st = rowState(x), el = $('#cr' + i);
+    el.classList.toggle('bad', st[0] !== 'ok');
+    const b = el.querySelector('.state'); b.className = 'state ' + st[0]; b.textContent = st[1];
+    if (st[0] !== 'ok') bad++;
+  });
+  const t = totals(f);
+  $('#tPres').textContent = t.present; $('#tFull').textContent = t.full + ' คน'; $('#tPct').textContent = f2(t.pct);
+  $('#tBad').textContent = bad ? `ยังไม่ครบ ${bad} ชั้น` : 'ข้อมูลครบทุกชั้น';
+  $('#dateTh').textContent = f.date ? '(' + thShort(f.date) + ')' : '';
+  const same = S.reports.filter(r => r.date === f.date && r.id !== f.id);
+  const w = $('#dupWarn');
+  w.classList.toggle('hidden', !same.length);
+  if (same.length) w.textContent = `วันนี้มีรายงานแล้ว (ครั้งที่ ${same.map(r => r.no).join(', ')}) บันทึกเพิ่มได้ กราฟจะใช้ค่าเฉลี่ยของวัน หรือไปแก้ไขครั้งเดิมได้ที่หน้าประวัติ`;
+}
+function onFormInput(e){
+  const f = S.form, el = e.target; if (!f) return;
+  if (el.dataset.h){
+    f[el.dataset.h] = el.type === 'checkbox' ? el.checked : el.value;
+  } else if (el.dataset.k){
+    const row = f.rows[el.dataset.i];
+    row[el.dataset.k] = el.dataset.k === 'note' ? el.value : Math.max(0, parseInt(el.value, 10) || 0);
+  } else return;
+  f.dirty = true; refreshForm();
+}
+$('#v-form').addEventListener('input', onFormInput);
+$('#v-form').addEventListener('change', onFormInput);
+$('#v-form').addEventListener('focusin', e => { if (e.target.type === 'number') e.target.select(); });
+
+/* ----- ลายเซ็น ----- */
+function initSig(){
+  const cv = $('#sig'), g = cv.getContext('2d'), f = S.form;
+  let drawing = false;
+  const pos = e => { const b = cv.getBoundingClientRect(); return [(e.clientX-b.left)*cv.width/b.width, (e.clientY-b.top)*cv.height/b.height]; };
+  g.lineWidth = 2.6; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#141A52';
+  cv.onpointerdown = e => { drawing = true; cv.setPointerCapture(e.pointerId); const p = pos(e); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0]+.1, p[1]); g.stroke(); };
+  cv.onpointermove = e => { if (!drawing) return; const p = pos(e); g.lineTo(p[0], p[1]); g.stroke(); };
+  cv.onpointerup = cv.onpointercancel = () => { if (!drawing) return; drawing = false; f.signature = exportSig(cv); f.dirty = true; };
+  $('#sigFile').onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      g.clearRect(0,0,cv.width,cv.height);
+      const k = Math.min(cv.width/img.width, cv.height/img.height);
+      g.drawImage(img, (cv.width-img.width*k)/2, (cv.height-img.height*k)/2, img.width*k, img.height*k);
+      const d = g.getImageData(0,0,cv.width,cv.height), a = d.data;
+      for (let i = 0; i < a.length; i += 4) if (a[i]*.3 + a[i+1]*.59 + a[i+2]*.11 > 165) a[i+3] = 0;
+      g.putImageData(d,0,0);
+      f.signature = exportSig(cv); f.dirty = true;
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror = () => toast('อ่านไฟล์รูปนี้ไม่ได้', true);
+    img.src = URL.createObjectURL(file);
+  };
+  const draw = src => { const img = new Image(); img.onload = () => { g.clearRect(0,0,cv.width,cv.height); const k = Math.min(1, cv.width/img.width, cv.height/img.height); g.drawImage(img, (cv.width-img.width*k)/2, (cv.height-img.height*k)/2, img.width*k, img.height*k); }; img.src = src; };
+  if (f.signature) draw(f.signature);
+  else if (f.signature === undefined && f.hadSig) getSig(f.id).then(src => { if (src && S.form === f && f.signature === undefined) draw(src); }).catch(handleError);
+}
+function exportSig(cv){
+  for (const scale of [1, .75, .5, .35]){
+    const o = document.createElement('canvas'); o.width = cv.width*scale; o.height = cv.height*scale;
+    o.getContext('2d').drawImage(cv, 0, 0, o.width, o.height);
+    const url = o.toDataURL('image/png');
+    if (url.length < 47000) return url;
+  }
+  toast('ลายเซ็นละเอียดเกินไป กรุณาเซ็นใหม่', true);
+  return undefined;
+}
+async function getSig(id){
+  if (S.sig[id] === undefined) S.sig[id] = (await gas('signature', { id })).image;
+  return S.sig[id];
+}
+
+async function save(){
+  const f = S.form;
+  if (!f.date) return toast('กรุณาเลือกวันที่', true);
+  if (!f.rows.length) return toast('ยังไม่มีชั้นเรียน เพิ่มได้ที่หน้าตั้งค่า', true);
+  const i = f.rows.findIndex(x => rowState(x)[0] !== 'ok');
+  if (i >= 0){
+    $('#cr' + i).scrollIntoView({ block:'center' });
+    return toast(`${f.rows[i].name}: ${rowState(f.rows[i])[1]} กรุณาตรวจสอบ`, true);
+  }
+  const btn = $('#saveBtn'); btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
+  const report = { id:f.id, date:f.date, school:f.school, recorder:f.recorder, director:f.director, note:f.note, countPreK:f.countPreK, rows:f.rows };
+  const payload = { report, isNew:f.isNew };
+  if (typeof f.signature === 'string') payload.signature = f.signature;
+  try {
+    const d = await gas('saveReport', payload);
+    S.reports = d.reports; S.cur = d.id; S.month = f.date.slice(0,7);
+    if (typeof f.signature === 'string') S.sig[d.id] = f.signature;
+    S.form = null;
+    toast(`บันทึกรายงานครั้งที่ ${d.no} แล้ว`); celebrate();
+    go('dash');
+  } catch(e){
+    btn.disabled = false; btn.textContent = 'บันทึกรายงาน';
+    handleError(e);
+  }
+}
+
+/* ================= ประวัติและค้นหา ================= */
+function haystack(r){
+  const d = parseD(r.date);
+  return [ 'ครั้งที่ ' + r.no, r.date, thLong(r.date), thShort(r.date),
+    `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()+543}`, r.recorder, r.director, r.note,
+    ...r.rows.filter(x => x.note).map(x => x.name + ' ' + x.note) ].join(' ').toLowerCase();
+}
+function renderHistory(){
+  const months = Array.from(new Set(sorted().map(x => x.date.slice(0,7)))).reverse();
+  if (!months.includes(S.qMonth)) S.qMonth = '';
+  $('#v-history').innerHTML = `<div class="card">
+    <div class="bar-head"><h2>ประวัติรายงานสะสม ${S.reports.length} ครั้ง</h2></div>
+    <form class="searchbar" id="searchForm">
+      <input type="search" id="q" value="${esc(S.q)}" placeholder="ค้นหา เช่น ครั้งที่ 3, 27 พ.ย., ชื่อครู, หมายเหตุ" aria-label="ค้นหา">
+      <select id="qm" aria-label="กรองตามเดือน"><option value="">ทุกเดือน</option>${months.map(m => `<option value="${m}" ${m === S.qMonth ? 'selected' : ''}>${thMonth(m)}</option>`).join('')}</select>
+      <button class="btn" type="submit">ค้นหา</button>
+    </form>
+    <div id="hist"></div>
+  </div>`;
+  $('#searchForm').onsubmit = e => { e.preventDefault(); drawHistory(); };
+  $('#q').oninput = e => { S.q = e.target.value; drawHistory(); };
+  $('#qm').onchange = e => { S.qMonth = e.target.value; drawHistory(); };
+  drawHistory();
+}
+function drawHistory(){
+  const q = S.q.trim().toLowerCase();
+  const list = sorted().reverse().filter(r => (!S.qMonth || r.date.startsWith(S.qMonth)) && (!q || haystack(r).includes(q)));
+  $('#hist').innerHTML = !list.length ? '<div class="empty">ไม่พบรายงานที่ตรงกับคำค้น</div>' : `<table class="list">
+    <thead><tr><th>ครั้งที่</th><th>วันที่</th><th>เต็ม</th><th>มา</th><th>ป่วย</th><th>ลา</th><th>ขาด</th><th>ร้อยละ</th><th>ผู้บันทึก</th><th>จัดการ</th></tr></thead>
+    <tbody>${list.map(r => { const t = totals(r); return `<tr>
+      <td data-th="ครั้งที่">${r.no}</td><td data-th="วันที่">${thShort(r.date)}</td><td data-th="เต็ม">${t.full}</td><td data-th="มา">${t.present}</td>
+      <td data-th="ป่วย">${t.sick}</td><td data-th="ลา">${t.leave}</td><td data-th="ขาด">${t.absent}</td><td data-th="ร้อยละ"><b>${f2(t.pct)}</b></td>
+      <td data-th="ผู้บันทึก">${esc(r.recorder)}</td>
+      <td data-th="จัดการ"><span class="acts">
+        <button class="btn line sm" data-act="view" data-id="${r.id}">ดู</button>
+        <button class="btn sm edit" data-act="edit" data-id="${r.id}">แก้ไข</button>
+        <button class="btn red sm edit" data-act="del" data-id="${r.id}">ลบ</button>
+        <button class="btn gold sm" data-act="printOne" data-id="${r.id}">พิมพ์</button>
+      </span></td></tr>`; }).join('')}</tbody></table>`;
+}
+async function remove(id){
+  const r = byId(id); if (!r) return;
+  if (!await ask('ลบรายงานนี้', `ครั้งที่ ${r.no} ${thShort(r.date)} จะถูกลบถาวร`, 'ลบรายงาน')) return;
+  try {
+    const d = await gas('deleteReport', { id });
+    S.reports = d.reports; delete S.sig[id];
+    if (S.form && S.form.id === id) S.form = null;
+    toast('ลบรายงานแล้ว'); S.view === 'dates' ? renderDates() : renderHistory();
+  } catch(e){ handleError(e); }
+}
+
+/* ================= จัดการวันที่บันทึก ================= */
+function renderDates(){
+  const list = sorted().reverse();
+  const count = {};
+  list.forEach(r => count[r.date] = (count[r.date] || 0) + 1);
+  $('#v-dates').innerHTML = `<div class="card">
+    <div class="bar-head"><h2>จัดการวันที่บันทึก</h2><button class="btn gold" data-act="dateAdd">＋ เพิ่มวันที่บันทึก</button></div>
+    <p class="pct" style="font-size:.9rem;margin-bottom:10px">ถ้าบันทึกวันผิด ให้กด "แก้ไข" ที่รายการนั้น ตัวเลขนักเรียนและลายเซ็นยังอยู่ครบ</p>
+    ${!list.length ? '<div class="empty">ยังไม่มีรายการบันทึก</div>' : `<table class="list">
+    <thead><tr><th>ครั้งที่</th><th>วันที่บันทึก</th><th>มา / เต็ม</th><th>ผู้บันทึก</th><th>จัดการ</th></tr></thead>
+    <tbody>${list.map(r => { const t = totals(r); return `<tr>
+      <td data-th="ครั้งที่">${r.no}</td>
+      <td data-th="วันที่บันทึก"><span>${thLong(r.date)}${count[r.date] > 1 ? ' <span class="state warn">วันซ้ำ</span>' : ''}</span></td>
+      <td data-th="มา / เต็ม">${t.present} / ${t.full}</td>
+      <td data-th="ผู้บันทึก">${esc(r.recorder)}</td>
+      <td data-th="จัดการ"><span class="acts">
+        <button class="btn gold sm" data-act="dateAdd" data-id="${r.id}">เพิ่ม</button>
+        <button class="btn sm" data-act="dateEdit" data-id="${r.id}">แก้ไข</button>
+        <button class="btn red sm" data-act="del" data-id="${r.id}">ลบ</button>
+      </span></td></tr>`; }).join('')}</tbody></table>`}
+  </div>`;
+}
+/* บอกวันแบบไทย (พ.ศ.) และเตือนเมื่อวันนั้นมีรายการอยู่แล้ว */
+function dateHint(exceptId){
+  const v = $('#dInput').value;
+  const same = S.reports.filter(r => r.date === v && r.id !== exceptId);
+  $('#dHint').textContent = !v ? 'กรุณาเลือกวันที่' : thLong(v) + (same.length ? `\nวันนี้มีรายการแล้ว (ครั้งที่ ${same.map(r => r.no).join(', ')})` : '');
+}
+function dateDialog(title, value, exceptId, extra, buttons){
+  openModal(`<div class="dialog"><h2>${esc(title)}</h2>
+    <label class="f" style="margin-top:12px;text-align:left">วันที่<input type="date" id="dInput" value="${value}"></label>
+    <p id="dHint" style="margin-top:8px;white-space:pre-line"></p>${extra}
+    <div class="row">${buttons}<button class="btn line" data-act="close">ยกเลิก</button></div></div>`, true);
+  $('#dInput').oninput = $('#dInput').onchange = () => dateHint(exceptId);
+  dateHint(exceptId);
+}
+function dateEdit(id){
+  const r = byId(id); if (!r) return;
+  dateDialog(`แก้ไขวันที่ ครั้งที่ ${r.no}`, r.date, id,
+    `<button class="btn line sm" style="margin-top:12px" data-act="dateFull" data-id="${id}">แก้ไขจำนวนนักเรียนและข้อมูลอื่น</button>`,
+    `<button class="btn" id="dSave" data-act="dateSave" data-id="${id}">บันทึกวันที่</button>`);
+}
+async function dateSave(id){
+  const r = byId(id), date = $('#dInput').value;
+  if (!r) return;
+  if (!date) return toast('กรุณาเลือกวันที่', true);
+  if (date === r.date) return closeModal();
+  const btn = $('#dSave'); btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
+  try {
+    S.reports = (await gas('changeDate', { id, date })).reports;
+    S.cur = id; S.month = date.slice(0,7);
+    closeModal(); toast(`แก้วันที่ครั้งที่ ${r.no} เป็น ${thShort(date)} แล้ว`); renderDates();
+  } catch(e){ closeModal(); handleError(e); }
+}
+function dateFull(id){ closeModal(); startEdit(id); S.form.back = 'dates'; }
+/* เพิ่มรายการใหม่: เลือกวันก่อน แล้วไปตรวจตัวเลขในฟอร์ม (ยังไม่บันทึกจนกว่าจะกดบันทึกรายงาน) */
+function dateAdd(id){
+  const r = id ? byId(id) : null;
+  dateDialog('เพิ่มวันที่บันทึก', r ? r.date : isoD(new Date()), '',
+    r ? `<label class="check" style="margin-top:12px"><input type="checkbox" id="dCopy">คัดลอกจำนวนจากครั้งที่ ${r.no}</label>` : '',
+    `<button class="btn" data-act="dateCreate" data-id="${r ? r.id : ''}">ต่อไป</button>`);
+}
+function dateCreate(id){
+  const date = $('#dInput').value;
+  if (!date) return toast('กรุณาเลือกวันที่', true);
+  const src = $('#dCopy') && $('#dCopy').checked ? byId(id) : null;
+  closeModal(); startNew();
+  Object.assign(S.form, { date, back:'dates', dirty:true });
+  if (src) Object.assign(S.form, { rows:JSON.parse(JSON.stringify(src.rows)), countPreK:src.countPreK });
+  S.view = 'dash'; go('form');
+}
+
+/* ================= รายงานราชการ ================= */
+function headHTML(title, school, line){
+  return `<div class="s-head"><img src="${$('#crest').src}" alt="ตราโรงเรียน"><h2>${esc(title)}</h2><h3>${esc(school)}</h3><div class="s-date">${esc(line)}</div></div>`;
+}
+function signHTML(recorder, director, school, image){
+  const block = (name, role, extra, img) => `<div>
+    <div class="sigline">ลงชื่อ <span class="sigslot">${img ? `<img src="${img}" alt="ลายเซ็น">` : ''}</span> ${extra}</div>
+    <div>( ${esc(name) || '............................................'} )</div>
+    <div>${esc(role)}</div><div>วันที่ ........ / ........ / ............</div></div>`;
+  return `<div class="s-sign">${block(recorder, 'ครูผู้บันทึก', 'ผู้รายงาน', image)}${block(director, 'ผู้อำนวยการ' + school, '', '')}</div><div class="s-credit">by kruCom</div>`;
+}
+function sheetOne(r){
+  const dash = v => v ? v : '-';
+  const cells = t => `<td>${t.fm}</td><td>${t.ff}</td><td>${t.full}</td><td>${t.pm}</td><td>${t.pf}</td><td>${t.present}</td><td>${dash(t.sick)}</td><td>${dash(t.leave)}</td><td>${dash(t.absent)}</td><td>${dash(t.away)}</td>`;
+  const line = x => `<tr><td class="l">${esc(x.name)}${!r.countPreK && x.level === PREK ? ' *' : ''}</td>${cells(sumRows([x]))}<td class="n">${esc(x.note)}</td></tr>`;
+  const sub = (name, rows, cls) => `<tr class="${cls}"><td class="l">${name}</td>${cells(sumRows(rows))}<td></td></tr>`;
+  const early = r.rows.filter(x => x.level !== 'ประถม'), prim = r.rows.filter(x => x.level === 'ประถม');
+  const t = totals(r), ym = r.date.slice(0,7);
+  const upto = sorted().filter(x => x.date.startsWith(ym) && (x.date < r.date || (x.date === r.date && x.no <= r.no)));
+  const m = combine(ym, dayStats(upto));
+  const items = r.rows.map(x => { const s = sumRows([x]); return { label:shortName(x.name), values:[{ v:s.pct, text:f1(s.pct), color:C.blue }] }; });
+  return `<div class="sheet one">
+    ${headHTML('รายงานสถิติการมาโรงเรียนของนักเรียน', r.school, `ครั้งที่ ${r.no}  ประจำ${thLong(r.date)}`)}
+    <table><thead>
+      <tr><th rowspan="2">ชั้น</th><th colspan="3">นักเรียนเต็ม</th><th colspan="3">มาเรียน</th><th colspan="4">ไม่มาเรียน</th><th rowspan="2">หมายเหตุ</th></tr>
+      <tr><th>ชาย</th><th>หญิง</th><th>รวม</th><th>ชาย</th><th>หญิง</th><th>รวม</th><th>ป่วย</th><th>ลา</th><th>ขาด</th><th>รวม</th></tr>
+    </thead><tbody>
+      ${early.map(line).join('')}${early.length ? sub('รวมอนุบาล', counted(r, early), 'sub') : ''}
+      ${prim.map(line).join('')}${prim.length ? sub('รวมประถม', prim, 'sub') : ''}
+      ${sub('รวมทั้งหมด', counted(r), 'all')}
+    </tbody></table>
+    ${r.countPreK ? '' : '<div class="s-foot">* ไม่นับรวมในยอดรวม</div>'}
+    <div class="s-pct"><span>มาเรียนคิดเป็นร้อยละ <b>${f2(t.pct)}</b></span><span>ไม่มาเรียนคิดเป็นร้อยละ <b>${f2(100 - t.pct)}</b></span></div>
+    ${r.note ? `<div><b>หมายเหตุ:</b> ${esc(r.note)}</div>` : ''}
+    <div class="s-graph"><h4><span>กราฟร้อยละการมาเรียนรายชั้น</span><span>เฉลี่ยสะสมเดือน${thMonth(ym)} ถึงครั้งนี้: ร้อยละ ${f2(m.pct)} (${upto.length} ครั้ง)</span></h4>
+      ${barSVG(items, { W:700, H:140, max:100, fs:11.5 })}</div>
+    ${signHTML(r.recorder, r.director, r.school, S.sig[r.id] || '')}
+  </div>`;
+}
+function periodList(type, key){
+  return sorted().filter(r => type === 'week' ? weekKey(r.date) === key : r.date.startsWith(key));
+}
+function sheetPeriod(type, key){
+  const list = periodList(type, key), days = dayStats(list), m = combine(key, days), n = m.days || 1;
+  const school = S.settings.schoolName;
+  const label = type === 'week' ? weekParts(key).full : 'ประจำเดือน' + thMonth(key);
+  const items = days.map(d => { const x = parseD(d.key); return { label:String(x.getDate()), sub:MSHORT[x.getMonth()], values:[{ v:d.pct, text:f1(d.pct), color:C.blue }] }; });
+  const cls = classAverages(list).map(c => ({ label:shortName(c.name), values:[{ v:c.pct, text:f1(c.pct), color:C.blue }] }));
+  return `<div class="sheet">
+    ${headHTML('รายงานสรุปสถิติการมาโรงเรียน' + (type === 'week' ? 'รายสัปดาห์' : 'รายเดือน'), school, label)}
+    <table><thead><tr><th>ครั้งที่</th><th>วันที่</th><th>นักเรียนเต็ม</th><th>มาเรียน</th><th>ป่วย</th><th>ลา</th><th>ขาด</th><th>ร้อยละ</th><th>หมายเหตุ</th></tr></thead><tbody>
+      ${list.map(r => { const t = totals(r); return `<tr><td>${r.no}</td><td>${thShort(r.date)}</td><td>${t.full}</td><td>${t.present}</td><td>${t.sick || '-'}</td><td>${t.leave || '-'}</td><td>${t.absent || '-'}</td><td>${f2(t.pct)}</td><td class="n">${esc(r.note)}</td></tr>`; }).join('')}
+      <tr class="all"><td colspan="2">เฉลี่ยต่อวัน (${m.days} วัน)</td><td>${f1(m.full/n)}</td><td>${f1(m.present/n)}</td><td>${f1(m.sick/n)}</td><td>${f1(m.leave/n)}</td><td>${f1(m.absent/n)}</td><td>${f2(m.pct)}</td><td></td></tr>
+    </tbody></table>
+    <div class="s-pct"><span>มาเรียนสะสมคิดเป็นร้อยละ <b>${f2(m.pct)}</b></span><span>ไม่มาเรียนสะสมคิดเป็นร้อยละ <b>${f2(100 - m.pct)}</b></span></div>
+    <div class="s-graph"><h4><span>กราฟร้อยละการมาเรียนรายวัน</span></h4>${barSVG(items, { W:700, H:138, max:100, sub:true, fs: items.length > 18 ? 10 : 11 })}</div>
+    <div class="s-graph"><h4><span>กราฟร้อยละสะสมรายชั้น</span></h4>${barSVG(cls, { W:700, H:120, max:100, fs:11 })}</div>
+    ${signHTML(S.settings.teacherName, S.settings.directorName, school, '')}
+  </div>`;
+}
+function toThai(el){
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/[0-9]/g, d => '๐๑๒๓๔๕๖๗๘๙'[d]);
+}
+function printKeys(){
+  const list = sorted().reverse(), type = S.print.type;
+  if (type === 'one') return list.map(r => [r.id, `ครั้งที่ ${r.no} : ${thShort(r.date)}`]);
+  const keys = Array.from(new Set(list.map(r => type === 'week' ? weekKey(r.date) : r.date.slice(0,7))));
+  return keys.map(k => [k, type === 'week' ? weekParts(k).full : thMonth(k)]);
+}
+function sheetFor(){
+  const p = S.print;
+  if (!S.reports.length || !p.key) return '';
+  if (p.type === 'one') return byId(p.key) ? sheetOne(byId(p.key)) : '';
+  return sheetPeriod(p.type, p.key);
+}
+function renderPrint(){
+  const box = $('#v-print');
+  if (!S.reports.length){ box.innerHTML = emptyHTML(); return; }
+  const p = S.print, keys = printKeys();
+  if (!keys.some(k => k[0] === p.key)) p.key = keys[0][0];
+  box.innerHTML = `<div class="card">
+    <div class="bar-head">
+      <div class="seg" id="segType">${[['one','รายครั้ง/รายวัน'],['week','รายสัปดาห์'],['month','รายเดือน']].map(a => `<button data-v="${a[0]}" class="${p.type === a[0] ? 'on' : ''}">${a[1]}</button>`).join('')}</div>
+      <select id="printKey" style="width:auto" aria-label="เลือกรายงาน">${keys.map(k => `<option value="${k[0]}" ${k[0] === p.key ? 'selected' : ''}>${k[1]}</option>`).join('')}</select>
+      <label class="check"><input type="checkbox" id="thaiNum" ${p.thai ? 'checked' : ''}>ใช้เลขไทย</label>
+      <button class="btn gold" data-act="print">พิมพ์ / บันทึกเป็น PDF</button>
+    </div>
+    <p class="pct" style="font-size:.88rem">ในหน้าต่างพิมพ์ เลือกกระดาษ A4 แนวตั้ง และปิด "หัวกระดาษและท้ายกระดาษ" เพื่อให้สวยงาม</p>
+  </div>
+  <div class="paperwrap"><div class="paper" id="paper"></div></div>`;
+  $('#segType').onclick = e => { const b = e.target.closest('button'); if (b){ p.type = b.dataset.v; p.key = ''; renderPrint(); } };
+  $('#printKey').onchange = e => { p.key = e.target.value; drawPaper(); };
+  $('#thaiNum').onchange = e => { p.thai = e.target.checked; drawPaper(); };
+  drawPaper();
+}
+function fillPaper(el, html){
+  el.innerHTML = html;
+  if (S.print.thai) toThai(el);
+  fitPaper(el);
+}
+function fitPaper(el){
+  el.style.zoom = 1;
+  const room = el.parentElement.clientWidth;
+  if (room && el.offsetWidth > room) el.style.zoom = room / el.offsetWidth;
+}
+async function drawPaper(){
+  fillPaper($('#paper'), sheetFor());
+  const p = S.print, r = p.type === 'one' && byId(p.key);
+  if (r && r.signed && S.sig[r.id] === undefined){
+    try { await getSig(r.id); if (S.view === 'print' && p.key === r.id) fillPaper($('#paper'), sheetFor()); } catch(e){ handleError(e); }
+  }
+}
+async function view(id){
+  const r = byId(id); if (!r) return;
+  try { if (r.signed) await getSig(id); } catch(e){ return handleError(e); }
+  openModal(`<div class="dialog wide"><div class="bar-head"><h2>ครั้งที่ ${r.no}</h2><button class="btn line sm" data-act="close">ปิด</button></div><div class="paperwrap"><div class="paper" id="peek"></div></div></div>`);
+  fillPaper($('#peek'), sheetOne(r));
+}
+
+/* พิมพ์: จัดลง A4 หน้าเดียวเสมอ (ย่ออัตโนมัติถ้าเนื้อหาสูงเกิน) */
+function buildPrint(){
+  const root = $('#printRoot');
+  root.innerHTML = sheetFor();
+  const sheet = root.firstElementChild;
+  if (!sheet) return null;
+  if (S.print.thai) toThai(sheet);
+  /* ย่อทั้งแผ่นตามสัดส่วน (ไม่จัดบรรทัดใหม่) แล้วล็อกความสูงกันล้นหน้า 2 */
+  const max = 1035, h = sheet.offsetHeight;
+  if (h > max){
+    const frame = document.createElement('div');
+    frame.style.cssText = 'height:' + max + 'px;overflow:hidden';
+    root.appendChild(frame); frame.appendChild(sheet);
+    sheet.style.transformOrigin = 'top center';
+    sheet.style.transform = 'scale(' + max / h + ')';
+  }
+  return sheet;
+}
+async function doPrint(){
+  if (!S.reports.length) return;
+  if (!S.print.key) S.print.key = printKeys()[0][0];
+  const r = S.print.type === 'one' && byId(S.print.key);
+  try { if (r && r.signed) await getSig(r.id); } catch(e){ return handleError(e); }
+  if (!buildPrint()) return;
+  await Promise.all(Array.from($('#printRoot').querySelectorAll('img')).map(i => i.decode ? i.decode().catch(() => {}) : null));
+  if (document.fonts) await document.fonts.ready;
+  window.print();
+}
+window.addEventListener('beforeprint', () => {
+  if (!S.reports.length) return;
+  if (S.view !== 'print' || !printKeys().some(k => k[0] === S.print.key)){ S.print.type = 'one'; S.print.key = byId(S.cur) ? S.cur : sorted().pop().id; }
+  buildPrint();
+});
+
+/* ================= ตั้งค่า ================= */
+let draft = [];
+function renderSettings(){
+  const s = S.settings;
+  draft = S.classes.map(c => Object.assign({}, c));
+  $('#v-settings').innerHTML = `
+  <div class="card">
+    <h2>ส่งให้ผู้อำนวยการดู (ดูได้อย่างเดียว)</h2>
+    ${S.shareUrl.indexOf('/dev?') > 0 ? '<div class="warnbox" style="margin-bottom:8px">ลิงก์นี้เป็นลิงก์ทดสอบ (/dev) ผู้อำนวยการจะเปิดไม่ได้ ให้คัดลอกลิงก์ /exec จากหน้า Deploy มาใส่ในช่อง "ลิงก์เว็บแอป" ด้านล่าง</div>' : ''}
+    ${S.shareUrl ? `<input type="text" id="share" readonly value="${esc(S.shareUrl)}" aria-label="ลิงก์สำหรับผู้อำนวยการ">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn" data-act="copy">คัดลอกลิงก์</button>
+        <a class="btn" style="background:#067A33" target="_blank" rel="noopener" href="${LINE_SHARE + encodeURIComponent(S.shareUrl)}">ส่งทาง LINE</a>
+        <a class="btn line" target="_blank" rel="noopener" href="${esc(S.shareUrl)}">ลองเปิดดู</a>
+        <button class="btn line" data-act="resetKey">ยกเลิกลิงก์เดิม สร้างใหม่</button>
+      </div>
+      <p class="pct" style="font-size:.88rem;margin-top:8px">ผู้ที่มีลิงก์นี้ดูรายงานได้ทุกคน จึงควรส่งให้เฉพาะผู้ที่เกี่ยวข้อง</p>`
+    : '<p>ยังไม่มีลิงก์ ให้ทำให้ใช้งานได้ (Deploy) เป็นเว็บแอปก่อน</p>'}
+  </div>
+  <form class="card" id="setForm">
+    <h2>ข้อมูลโรงเรียน</h2>
+    <div class="grid">
+      <label class="f">ชื่อโรงเรียน<input type="text" name="schoolName" value="${esc(s.schoolName)}" required></label>
+      <label class="f">ชื่อครูผู้บันทึก<input type="text" name="teacherName" value="${esc(s.teacherName)}"></label>
+      <label class="f">ชื่อผู้อำนวยการ<input type="text" name="directorName" value="${esc(s.directorName)}"></label>
+      <label class="f">ลิงก์เว็บแอป /exec (ใส่เมื่อลิงก์ด้านบนเปิดไม่ได้)<input type="text" name="webAppUrl" value="${esc(s.webAppUrl)}"></label>
+    </div>
+    <label class="check" style="margin:12px 0"><input type="checkbox" name="countPreK" ${s.countPreK !== 'no' ? 'checked' : ''}>นับเตรียมอนุบาลในยอดรวม (ค่าตั้งต้นของรายงานใหม่)</label>
+    <button class="btn" type="submit">บันทึกข้อมูลโรงเรียน</button>
+  </form>
+  <div class="card">
+    <div class="bar-head"><h2>ชั้นเรียนและจำนวนนักเรียนเต็ม</h2><button class="btn line sm" data-act="addClass">＋ เพิ่มชั้น</button></div>
+    <div id="classes"></div>
+    <p class="pct" style="font-size:.88rem;margin:8px 0">มีผลกับรายงานใหม่ รายงานเก่าเก็บจำนวนเดิมไว้</p>
+    <button class="btn" data-act="saveClasses">บันทึกชั้นเรียน</button>
+  </div>`;
+  drawClasses();
+  $('#setForm').onsubmit = async e => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const settings = { schoolName:d.get('schoolName'), teacherName:d.get('teacherName'), directorName:d.get('directorName'), webAppUrl:d.get('webAppUrl'), countPreK: d.get('countPreK') ? 'yes' : 'no' };
+    try {
+      const res = await gas('saveSettings', { settings });
+      S.settings = res.settings; S.shareUrl = res.shareUrl; $('#hdrSchool').textContent = S.settings.schoolName;
+      toast('บันทึกข้อมูลโรงเรียนแล้ว');
+    } catch(err){ handleError(err); }
+  };
+}
+function drawClasses(){
+  const t = draft.reduce((a,c) => ({ m:a.m+c.m, f:a.f+c.f }), { m:0, f:0 });
+  $('#classes').innerHTML = draft.map((c,i) => `<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 62px 62px auto;gap:6px;margin-bottom:6px">
+    <input type="text" data-c="${i}" data-k="name" value="${esc(c.name)}" aria-label="ชื่อชั้น">
+    <select data-c="${i}" data-k="level" aria-label="ระดับ">${[PREK,'อนุบาล','ประถม'].map(l => `<option ${l === c.level ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <input type="number" min="0" data-c="${i}" data-k="m" value="${c.m}" aria-label="ชาย" title="ชาย">
+    <input type="number" min="0" data-c="${i}" data-k="f" value="${c.f}" aria-label="หญิง" title="หญิง">
+    <button class="btn red sm" data-act="delClass" data-id="${i}" aria-label="ลบชั้น">ลบ</button></div>`).join('') +
+    `<b id="classSum">รวม ชาย ${t.m} หญิง ${t.f} ทั้งหมด ${t.m + t.f} คน</b>`;
+}
+$('#v-settings').addEventListener('input', e => {
+  const el = e.target; if (el.dataset.c === undefined) return;
+  const k = el.dataset.k;
+  draft[el.dataset.c][k] = (k === 'm' || k === 'f') ? Math.max(0, parseInt(el.value, 10) || 0) : el.value;
+  const m = draft.reduce((s,c) => s+c.m, 0), f = draft.reduce((s,c) => s+c.f, 0);
+  $('#classSum').textContent = `รวม ชาย ${m} หญิง ${f} ทั้งหมด ${m+f} คน`;
+});
+
+/* ================= ปุ่มและเหตุการณ์ ================= */
+const actions = {
+  async new(){
+    if (S.view === 'form' && S.form && S.form.dirty && !await ask('ยังไม่ได้บันทึก', 'เริ่มรายงานใหม่แล้วข้อมูลที่กรอกจะหายไป', 'เริ่มใหม่')) return;
+    S.form = null; startNew(); S.view = 'dash'; go('form');
+  },
+  cancel(){ const back = S.form.back || 'history'; S.form = null; S.view = 'dash'; go(back); },
+  dateAdd, dateEdit, dateSave, dateFull, dateCreate,
+  async logout(){
+    try { await gas('logout'); } catch(e){}
+    store.set(null); S.auth = null; S.form = null; S.reports = [];
+    $$('.view').forEach(v => v.innerHTML = ''); $('#printRoot').innerHTML = '';
+    showLogin('ออกจากระบบแล้ว');
+  },
+  allCame(){
+    S.form.rows.forEach(x => Object.assign(x, { pm:x.fm, pf:x.ff, sick:0, leave:0, absent:0 }));
+    S.form.dirty = true; renderForm();
+  },
+  sigClear(){ const c = $('#sig'); c.getContext('2d').clearRect(0,0,c.width,c.height); S.form.signature = ''; S.form.dirty = true; $('#sigFile').value = ''; },
+  save,
+  view, edit:startEdit, del:remove,
+  printOne(id){ Object.assign(S.print, { type:'one', key:id }); go('print'); },
+  print:doPrint,
+  close:closeModal,
+  copy(){
+    const el = $('#share'); el.select();
+    const done = () => toast('คัดลอกลิงก์แล้ว');
+    const fallback = () => { el.select(); document.execCommand('copy') ? done() : toast('กดค้างที่ลิงก์เพื่อคัดลอก', true); };
+    navigator.clipboard ? navigator.clipboard.writeText(el.value).then(done, fallback) : fallback();
+  },
+  async resetKey(){
+    if (!await ask('สร้างลิงก์ใหม่', 'ลิงก์ผู้อำนวยการเดิมจะเปิดไม่ได้อีก', 'สร้างลิงก์ใหม่')) return;
+    try { S.shareUrl = (await gas('resetShareKey')).shareUrl; renderSettings(); toast('สร้างลิงก์ใหม่แล้ว'); } catch(e){ handleError(e); }
+  },
+  addClass(){ draft.push({ name:'', level:'ประถม', m:0, f:0 }); drawClasses(); },
+  delClass(i){ draft.splice(Number(i), 1); drawClasses(); },
+  async saveClasses(){
+    try { S.classes = (await gas('saveClasses', { classes:draft })).classes; toast('บันทึกชั้นเรียนแล้ว'); renderSettings(); }
+    catch(e){ handleError(e); }
+  }
+};
+document.addEventListener('click', e => {
+  const tab = e.target.closest('nav button');
+  if (tab) return go(tab.dataset.view);
+  const b = e.target.closest('[data-act]');
+  if (b && actions[b.dataset.act]) actions[b.dataset.act](b.dataset.id);
+  else if (e.target.id === 'modal' && !e.target.dataset.sticky) closeModal();
+});
+function moveTip(e){
+  const el = e.target.closest && e.target.closest('[data-tip]'), tip = $('#tip');
+  if (!el || !el.dataset.tip){ tip.style.display = 'none'; return; }
+  tip.textContent = el.dataset.tip; tip.style.display = 'block';
+  tip.style.left = Math.max(6, Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 6)) + 'px';
+  tip.style.top = Math.max(6, e.clientY - tip.offsetHeight - 12) + 'px';
+}
+document.addEventListener('pointermove', moveTip);
+document.addEventListener('pointerdown', moveTip);
+document.addEventListener('scroll', () => $('#tip').style.display = 'none', true);
+let resizeTimer, lastW = innerWidth;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (innerWidth === lastW) return;
+    lastW = innerWidth;
+    if (S.view === 'dash' && S.reports.length) drawTrend();
+    if (S.view === 'print' && $('#paper')) fitPaper($('#paper'));
+  }, 150);
+});
+window.addEventListener('beforeunload', e => { if (S.form && S.form.dirty){ e.preventDefault(); e.returnValue = ''; } });
+
+/* ================= เริ่มทำงาน ================= */
+$$('#loading img, #login img.crest').forEach(i => i.src = $('#crest').src);
+google.script.url.getLocation(loc => {
+  const p = loc.parameter || {};
+  if (p.view === 'director'){
+    S.role = 'director'; document.body.classList.add('ro'); S.auth = { key: p.key || '' }; load();
+  } else if (store.get()){
+    S.auth = { token: store.get() }; load();
+  } else showLogin();
+});
+</script>
+</body>
+</html>
